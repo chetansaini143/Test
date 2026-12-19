@@ -1,0 +1,175 @@
+:root{
+  --x:#ff4a36; --x-dark:#6e0f0a;
+  --o:#38d2ff; --o-dark:#08305a;
+  --ink:#fff8e8;
+  --split:50%;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Rubik',system-ui,sans-serif;color:var(--ink);
+  min-height:100dvh;overflow-x:hidden;background:#111;
+}
+
+/* ---------- fighting background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;--split:50%}
+.bg-o,.bg-x{position:absolute;inset:0}
+.bg-o{
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 14px,transparent 14px 40px),
+    radial-gradient(circle at 85% 30%,#1f8fd0,transparent 60%),
+    linear-gradient(180deg,var(--o-dark),#04152c);
+}
+.bg-x{
+  background:
+    repeating-linear-gradient(65deg,rgba(255,255,255,.06) 0 14px,transparent 14px 40px),
+    radial-gradient(circle at 15% 30%,#ff7a3a,transparent 60%),
+    linear-gradient(180deg,var(--x-dark),#2a0605);
+  clip-path:polygon(0 0,calc(var(--split) + 4%) 0,calc(var(--split) - 5%) 22%,calc(var(--split) + 6%) 48%,calc(var(--split) - 4%) 74%,calc(var(--split) + 3%) 100%,0 100%);
+  animation:clash .7s steps(1,end) infinite;
+  transition:--split .5s;
+}
+.bg{transition:none}
+.bg-x{filter:drop-shadow(0 0 14px #fff8);}
+@keyframes clash{
+  0%{clip-path:polygon(0 0,calc(var(--split) + 4%) 0,calc(var(--split) - 5%) 22%,calc(var(--split) + 6%) 48%,calc(var(--split) - 4%) 74%,calc(var(--split) + 3%) 100%,0 100%)}
+  33%{clip-path:polygon(0 0,calc(var(--split) - 3%) 0,calc(var(--split) + 5%) 22%,calc(var(--split) - 6%) 48%,calc(var(--split) + 4%) 74%,calc(var(--split) - 2%) 100%,0 100%)}
+  66%{clip-path:polygon(0 0,calc(var(--split) + 2%) 0,calc(var(--split) - 2%) 22%,calc(var(--split) + 7%) 48%,calc(var(--split) - 6%) 74%,calc(var(--split) + 5%) 100%,0 100%)}
+}
+
+/* ---------- layout ---------- */
+.app{max-width:460px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+h1{font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:clamp(34px,10vw,48px);letter-spacing:2px;text-align:center;text-shadow:0 3px 0 #0006}
+h1 .tx{color:var(--x);margin-left:8px;text-shadow:0 0 14px #ff4a36aa}
+h1 .to{color:var(--o);text-shadow:0 0 14px #38d2ffaa}
+.tx{color:var(--x)}.to{color:var(--o)}
+
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.hp-box{display:flex;align-items:center;gap:8px}
+.hp-box.right{flex-direction:row-reverse}
+.name{font-family:'Bangers',Impact,sans-serif;font-size:20px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp{flex:1;height:14px;border-radius:7px;background:#0007;border:2px solid #fff6;overflow:hidden}
+.hp i{display:block;height:100%;width:100%;transition:width .4s}
+#hpX{background:var(--x)}
+#hpO{background:var(--o);margin-left:auto}
+.score{font-family:'Bangers',Impact,sans-serif;font-size:24px;letter-spacing:2px;background:#000a;padding:2px 12px;border-radius:8px}
+
+/* ---------- arena + stickmen ---------- */
+.arena{position:relative;height:200px;border-radius:14px;background:#0003;border:2px solid #fff3;overflow:hidden}
+.ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:#0008;border-top:3px solid #fff5}
+.fighter{position:absolute;bottom:18px;width:92px}
+.fighter.left{left:5%}.fighter.right{right:5%}
+.flip{display:block}
+.fighter.right .flip{transform:scaleX(-1)}
+.man{width:100%;display:block;overflow:visible;transform-origin:50% 100%;animation:idle 1s ease-in-out infinite}
+.man line,.man circle,.man path{fill:none;stroke-width:6;stroke-linecap:round}
+.man *{stroke:var(--c)}
+.man .face{stroke-width:3;stroke:#fff!important}
+.man{filter:drop-shadow(0 0 6px currentColor)}
+.man{color:var(--c)}
+.arm,.arm-b{transform-box:view-box;transform-origin:50px 42px}
+.leg{transform-box:view-box;transform-origin:50px 80px}
+.leg:nth-of-type(1){animation:step 1s ease-in-out infinite}
+.leg:nth-of-type(2){animation:step 1s ease-in-out infinite reverse}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes step{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+.throwing .arm{animation:throw .6s ease-out}
+@keyframes throw{0%{transform:rotate(0)}35%{transform:rotate(-165deg)}60%{transform:rotate(-20deg)}100%{transform:rotate(0)}}
+.throwing .man{animation:lunge .6s ease-out}
+@keyframes lunge{0%{transform:translateX(0)}35%{transform:translateX(-8px) rotate(-6deg)}60%{transform:translateX(10px) rotate(6deg)}100%{transform:translateX(0)}}
+
+.hit .man{animation:hit .5s ease-out}
+@keyframes hit{
+  0%{transform:translateX(0);filter:brightness(3) drop-shadow(0 0 12px #fff)}
+  30%{transform:translateX(-22px) rotate(-14deg);filter:brightness(2) drop-shadow(0 0 12px #fff)}
+  100%{transform:translateX(0) rotate(0)}
+}
+.fall .man{animation:fall .9s ease-in forwards}
+@keyframes fall{0%{transform:rotate(0)}60%{transform:translateX(-14px) rotate(-100deg)}80%{transform:translateX(-18px) rotate(-82deg)}100%{transform:translateX(-18px) rotate(-90deg) translateY(10px)}}
+.fall .leg,.fall .arm,.fall .arm-b{animation:none}
+.cheer .man{animation:jump .55s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.cheer .arm{animation:none;transform:rotate(-120deg)}
+.cheer .arm-b{animation:none;transform:rotate(130deg)}
+.dizzy .man{animation:dizzy 1s ease-in-out infinite}
+@keyframes dizzy{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+
+/* ---------- projectile + sparks ---------- */
+.proj,.spark{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
+.proj{font-family:'Bangers',Impact,sans-serif;font-size:48px;line-height:1;will-change:transform}
+.proj.X{color:var(--x);text-shadow:0 0 14px currentColor,0 0 3px #fff}
+.proj.O{color:var(--o);text-shadow:0 0 14px currentColor,0 0 3px #fff}
+.spark{width:8px;height:8px;border-radius:50%}
+.ring{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;border:4px solid #fff;pointer-events:none;z-index:5}
+
+/* ---------- board ---------- */
+.status{text-align:center;font-weight:700;font-size:17px;min-height:26px;text-shadow:0 2px 0 #0008}
+.board{width:min(100%,360px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{
+  border:2px solid #fff4;border-radius:12px;background:#0b0b18bb;backdrop-filter:blur(4px);
+  font-family:'Bangers',Impact,sans-serif;font-size:var(--fs,clamp(52px,17vw,76px));line-height:1;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;padding:0
+}
+.cell:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cell:disabled{cursor:default}
+.cell.X{color:var(--x);text-shadow:0 0 16px currentColor}
+.cell.O{color:var(--o);text-shadow:0 0 16px currentColor}
+.cell span{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(2.4) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.cell.win{background:#fff3;border-color:#fff;animation:glow .5s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 22px #fff}}
+
+.actions{display:flex;gap:10px;justify-content:center}
+.btn{
+  font:700 15px 'Rubik',sans-serif;padding:11px 20px;border-radius:10px;border:2px solid #fff;
+  background:#fff;color:#1a1020;cursor:pointer
+}
+button.ghost{background:transparent!important;color:#fff!important;border-color:#fff8!important}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid #ffd23a;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .bg-x,.man,.leg{animation:none!important}
+}
+
+/* ---------- v2 additions ---------- */
+#world{position:absolute;inset:0}
+.score small{display:block;font:500 11px 'Rubik',sans-serif;text-align:center;letter-spacing:0;opacity:.85}
+.actions{flex-wrap:wrap}
+.man .hat{fill:#1b1b2b;stroke:#fff!important;stroke-width:3}
+.man .band{stroke:#ffd23a!important;stroke-width:5}
+.man .sword{stroke:#e8f0ff!important;stroke-width:4}
+
+.punching .arm{animation:punch .45s ease-out}
+@keyframes punch{0%{transform:rotate(0)}30%,70%{transform:rotate(-32deg)}100%{transform:rotate(0)}}
+.kicking .leg:nth-of-type(2){animation:kick .45s ease-out}
+@keyframes kick{0%{transform:rotate(0)}30%,70%{transform:rotate(-85deg)}100%{transform:rotate(0)}}
+
+.proj.fire{color:#ffb02e!important;text-shadow:0 0 12px #ff3b00,0 0 26px #ff6a00,0 0 3px #fff!important}
+
+.layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#storm{background:linear-gradient(180deg,#000 0,#1b1030 60%,transparent);opacity:0;transition:opacity 1s}
+#flash{background:#cfe6ff;opacity:0}
+.bolt{position:absolute;inset:0;width:100%;height:100%}
+.bolt path{fill:none;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #8cf)}
+.ember{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#ff9a2e;box-shadow:0 0 8px #ff5a00}
+.rock{position:absolute;top:-40px;background:#3a3340;clip-path:polygon(10% 0,90% 15%,100% 70%,55% 100%,0 80%)}
+
+#banner{position:fixed;left:50%;top:30%;z-index:20;opacity:0;pointer-events:none;white-space:nowrap;
+  font-family:'Bangers',Impact,sans-serif;font-size:clamp(56px,18vw,100px);letter-spacing:3px;
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000a}
+
+dialog{border:2px solid #fff4;border-radius:16px;padding:18px;width:min(92vw,440px);max-height:88dvh;overflow:auto;background:#15101f;color:var(--ink);margin:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-family:'Bangers',Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:1px;margin-bottom:10px}
+dialog .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+dialog label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+dialog label.chk{flex-direction:row;align-items:center;gap:8px;font-size:15px}
+dialog select,dialog input:not([type=checkbox]){font:500 15px 'Rubik',sans-serif;padding:8px;border-radius:8px;border:1px solid #fff5;background:#241c33;color:#fff;width:100%}
+fieldset{border:1px solid #fff4;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{font-size:13px;padding:0 4px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:26px;height:26px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw button.sel{border-color:#fff}
+.stats{font-size:13px;opacity:.9;line-height:1.5;margin-bottom:12px}

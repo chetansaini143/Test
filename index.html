@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stick Fight Tic Tac Toe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" id="bg"><div class="bg-o"></div><div class="bg-x"></div></div>
+<div class="layer" id="storm"></div>
+<div class="layer" id="flash"></div>
+<div class="layer" id="fxl"></div>
+<div id="banner"></div>
+
+<main class="app">
+  <h1>Stick Fight <span class="tx">X</span><span class="to">O</span></h1>
+
+  <section class="hud">
+    <div class="hp-box"><div class="name tx" id="nameX">X</div><div class="hp"><i id="hpX"></i></div></div>
+    <div class="score" id="score"></div>
+    <div class="hp-box right"><div class="name to" id="nameO">O</div><div class="hp"><i id="hpO"></i></div></div>
+  </section>
+
+  <section class="arena" id="arena">
+    <div id="world">
+      <div class="fighter left" id="fX"><div class="flip"></div></div>
+      <div class="fighter right" id="fO"><div class="flip"></div></div>
+      <div class="ground"></div>
+    </div>
+  </section>
+
+  <p class="status" id="status"></p>
+  <section class="board" id="board" aria-label="Tic tac toe board"></section>
+
+  <div class="actions">
+    <button class="btn" id="again">Agla round</button>
+    <button class="btn ghost" id="openSet">⚙ Settings</button>
+    <button class="btn ghost" id="mute" aria-label="Sound on/off">🔊</button>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <div class="grid">
+      <label>Mode<select id="mode"><option value="2p">2 Player</option><option value="cpu">Vs Computer (O)</option></select></label>
+      <label>Computer level<select id="diff"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+      <label>Match<select id="best"><option value="1">Single round</option><option value="3">Best of 3</option><option value="5">Best of 5</option></select></label>
+      <label>Board<select id="size"><option value="3">3×3 (3 in a row)</option><option value="4">4×4 (4 in a row)</option><option value="5">5×5 (5 in a row)</option></select></label>
+    </div>
+    <div class="grid">
+      <label>Player X naam<input id="nX" maxlength="12"></label>
+      <label>Player O naam<input id="nO" maxlength="12"></label>
+    </div>
+    <div class="grid">
+      <fieldset><legend>X stickman</legend><div id="lookX"></div></fieldset>
+      <fieldset><legend>O stickman</legend><div id="lookO"></div></fieldset>
+    </div>
+    <div class="grid">
+      <label class="chk"><input type="checkbox" id="music"> Music</label>
+      <label class="chk"><input type="checkbox" id="sfx"> Sound effects</label>
+    </div>
+    <p id="stats" class="stats"></p>
+    <div class="actions">
+      <button class="btn" value="ok">Save</button>
+      <button class="btn ghost" type="button" id="resetStats">Stats reset</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="sound.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
